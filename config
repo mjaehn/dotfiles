@@ -11,6 +11,10 @@ Host ela
   IdentityFile ~/.ssh/cscs-key
   IdentitiesOnly yes
 
+# Second Santis login node, for when santis-ln001a refuses logins
+Host santis2
+  HostName santis-ln002a.cscs.ch
+
 Host santis* clariden* eiger*
   HostName %h.alps.cscs.ch
   User mjaehn
