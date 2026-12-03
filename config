@@ -9,11 +9,13 @@ Host ela
   HostName ela.cscs.ch
   User mjaehn
   IdentityFile ~/.ssh/cscs-key
+  IdentitiesOnly yes
 
 Host santis* clariden* eiger*
   HostName %h.alps.cscs.ch
   User mjaehn
   IdentityFile ~/.ssh/cscs-key
+  IdentitiesOnly yes
   ProxyJump ela
   ForwardX11 yes
   ForwardX11Trusted yes
@@ -25,12 +27,14 @@ Host santis* clariden* eiger*
 Host nid*
   User mjaehn
   IdentityFile ~/.ssh/cscs-key
+  IdentitiesOnly yes
   ProxyJump santis
 
 Host balfrin*
   HostName %h.cscs.ch
   User mjaehn
   IdentityFile ~/.ssh/cscs-key
+  IdentitiesOnly yes
   ProxyJump ela
   ForwardX11 yes
   ForwardX11Trusted yes
