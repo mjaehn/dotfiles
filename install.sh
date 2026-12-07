@@ -42,6 +42,14 @@ link tmux-theme.conf "$HOME/.tmux/theme.conf"
 link gitconfig "$HOME/.gitconfig"
 link condarc "$HOME/.condarc"
 link config "$HOME/.ssh/config"
+link vscode/settings.json "$HOME/.config/Code/User/settings.json"
+# The whole directory, so keymap.json and themes that Zed creates there are tracked too.
+link zed "$HOME/.config/zed"
+
+if command -v code >/dev/null 2>&1; then
+    echo "Installing VS Code extensions..."
+    xargs -n1 code --install-extension <"$REPO/vscode/extensions.txt" | grep -vE 'already installed|^Installing extensions' | sed 's/^/  /' || true
+fi
 
 if [[ ! -e "$HOME/.gitconfig.local" ]]; then
     if [[ -t 0 ]]; then

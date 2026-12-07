@@ -1,0 +1,35 @@
+// Zed settings, linked to ~/.config/zed by install.sh.
+// Defaults: run "zed: open default settings" from the command palette.
+{
+  "minimap": {
+    "show": "always"
+  },
+  "buffer_font_fallbacks": [
+    "monospace"
+  ],
+  "session": {
+    "trust_all_worktrees": true
+  },
+  "icon_theme": {
+    "mode": "system",
+    "light": "Zed (Default)",
+    "dark": "Zed (Default)"
+  },
+  "base_keymap": "VSCode",
+  "vim_mode": true,
+  "ui_font_size": 16,
+  "buffer_font_size": 15,
+  "buffer_font_family": "JetBrainsMono Nerd Font",
+  "theme": {
+    "mode": "system",
+    "light": "One Light",
+    "dark": "One Dark"
+  },
+  "project_panel": { "dock": "left" },
+  "git_panel": { "dock": "left" },
+  "wrap_guides": [80, 100],
+  "auto_install_extensions": {
+    "fortran": true,
+    "html": true
+  }
+}

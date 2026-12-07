@@ -114,6 +114,9 @@ filesystem and hardlinks cannot work.
 | `profile` | `~/.profile` | minimal login-shell setup |
 | `vimrc` | `~/.vimrc` | vim configuration |
 | `nvim/` | `~/.config/nvim` | Neovim configuration (LazyVim) |
+| `vscode/settings.json` | `~/.config/Code/User/settings.json` | VS Code settings |
+| `vscode/extensions.txt` | — | VS Code extensions, installed by `install.sh` |
+| `zed/` | `~/.config/zed` | Zed settings |
 | `tmux.conf` | `~/.tmux.conf` | tmux configuration and plugins |
 | `tmux-theme.conf` | `~/.tmux/theme.conf` | Catppuccin status bar, tmux 3.2+ only |
 | `gitconfig` | `~/.gitconfig` | git config: delta pager, LFS filters, push defaults |
@@ -263,6 +266,18 @@ Leader is `<Space>`; press it and wait for the which-key menu.
 | `<C-/>` | toggle terminal |
 | `<Space>gg` | lazygit |
 | `<Space>sk` | search all keymaps |
+
+### VS Code and Zed
+
+`install.sh` links the settings of both editors and installs every extension
+listed in `vscode/extensions.txt` when `code` is on `PATH`. To add an extension,
+append its ID to that file and re-run `install.sh`. Zed installs its own
+extensions from `auto_install_extensions` in `zed/settings.json`.
+
+Zed is installed with the official script (`curl -f https://zed.dev/install.sh
+| sh`), not from Flathub, because the Flatpak sandbox hides compilers and ssh
+from the editor. Fortran support in both editors needs the `fortls` language
+server (`uv tool install fortls`); the VS Code linter also needs `gfortran`.
 
 ## Vim plugins
 
