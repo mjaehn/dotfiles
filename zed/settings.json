@@ -4,6 +4,15 @@
   "terminal": {
     "dock": "right"
   },
+  "agent": {
+    "default_model": {
+      "provider": "llama.cpp",
+      "model": "ggml-org/gpt-oss-20b-GGUF",
+      "enable_thinking": false
+    },
+    "favorite_models": [],
+    "model_parameters": []
+  },
   "minimap": {
     "show": "always"
   },
