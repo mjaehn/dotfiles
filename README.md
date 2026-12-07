@@ -117,6 +117,7 @@ filesystem and hardlinks cannot work.
 | `vscode/settings.json` | `~/.config/Code/User/settings.json` | VS Code settings |
 | `vscode/extensions.txt` | — | VS Code extensions, installed by `install.sh` |
 | `zed/` | `~/.config/zed` | Zed settings |
+| `systemd/llama-autocomplete.service` | `~/.config/systemd/user/` | local code completion server for Zed, only where `llama-server` exists |
 | `tmux.conf` | `~/.tmux.conf` | tmux configuration and plugins |
 | `tmux-theme.conf` | `~/.tmux/theme.conf` | Catppuccin status bar, tmux 3.2+ only |
 | `gitconfig` | `~/.gitconfig` | git config: delta pager, LFS filters, push defaults |
@@ -278,6 +279,12 @@ Zed is installed with the official script (`curl -f https://zed.dev/install.sh
 | sh`), not from Flathub, because the Flatpak sandbox hides compilers and ssh
 from the editor. Fortran support in both editors needs the `fortls` language
 server (`uv tool install fortls`); the VS Code linter also needs `gfortran`.
+
+Zed's edit predictions (inline code completion) come from a local
+Qwen2.5-Coder 1.5B model, served by `llama-server` on port 8012 through the
+`llama-autocomplete` systemd user service. `install.sh` links and enables it
+only on machines with `llama-server`; elsewhere Zed simply shows no
+predictions. Check it with `systemctl --user status llama-autocomplete`.
 
 ## Vim plugins
 

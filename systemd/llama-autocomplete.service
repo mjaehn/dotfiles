@@ -1,0 +1,9 @@
+[Unit]
+Description=llama.cpp code completion server for Zed edit predictions
+
+[Service]
+ExecStart=%h/.local/bin/llama-server -hf ggml-org/Qwen2.5-Coder-1.5B-Q8_0-GGUF --alias qwen2.5-coder-1.5b --host 127.0.0.1 --port 8012 -c 4096 -ngl 99 -fa on
+Restart=on-failure
+
+[Install]
+WantedBy=default.target

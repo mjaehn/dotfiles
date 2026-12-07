@@ -46,6 +46,12 @@ link vscode/settings.json "$HOME/.config/Code/User/settings.json"
 # The whole directory, so keymap.json and themes that Zed creates there are tracked too.
 link zed "$HOME/.config/zed"
 
+if command -v llama-server >/dev/null 2>&1 && command -v systemctl >/dev/null 2>&1; then
+    link systemd/llama-autocomplete.service "$HOME/.config/systemd/user/llama-autocomplete.service"
+    systemctl --user daemon-reload && systemctl --user enable --now llama-autocomplete.service 2>/dev/null \
+        && echo "  llama-autocomplete.service enabled" || echo "  llama-autocomplete.service: enable failed"
+fi
+
 if command -v code >/dev/null 2>&1; then
     echo "Installing VS Code extensions..."
     xargs -n1 code --install-extension <"$REPO/vscode/extensions.txt" | grep -vE 'already installed|^Installing extensions' | sed 's/^/  /' || true
