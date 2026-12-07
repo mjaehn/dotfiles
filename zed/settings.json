@@ -1,6 +1,9 @@
 // Zed settings, linked to ~/.config/zed by install.sh.
 // Defaults: run "zed: open default settings" from the command palette.
 {
+  "preview_tabs": {
+    "enabled": false
+  },
   "terminal": {
     "dock": "right"
   },
