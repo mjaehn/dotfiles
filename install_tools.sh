@@ -7,6 +7,7 @@
 #                                fastfetch, Node.js and the latest tmux, into
 #                                $HOME/.local; a recent Git where needed
 #   local (Debian/Ubuntu/WSL) -- everything, including the apt steps
+#   local (Fedora, tvpc)      -- everything, with dnf instead of apt
 #   iac   (co2, atmos)        -- only the $HOME-local steps; these are centrally
 #                                managed machines where we have no root
 #   machines you sit at       -- also the Nerd Font: local and unrecognised hosts
@@ -366,7 +367,16 @@ case "$DOTFILES_CLUSTER" in
         ;;
 esac
 
-if (( HAS_ROOT )); then
+if (( HAS_ROOT )) && have dnf; then
+    # Fedora (tvpc): git, git-lfs and git-delta are current in the main repos, no PPA needed
+    echo "Updating system..."
+    sudo dnf upgrade -y
+    echo "Installing base packages..."
+    sudo dnf install -y \
+        @development-tools ca-certificates curl git git-delta git-lfs gnupg2 ImageMagick \
+        ncview netcdf wget2-wget xorg-x11-xauth xclock xeyes xdpyinfo xev zsh vim-enhanced
+    git lfs install
+elif (( HAS_ROOT )); then
     echo "Updating system..."
     # Two statements, not `a && b`: set -e ignores a failure in the non-final
     # position of an AND-OR list, so a broken apt update would fall through.

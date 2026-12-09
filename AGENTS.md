@@ -1,7 +1,7 @@
 # AGENTS.md
 
 Personal dotfiles for bash, zsh, vim, Neovim and ssh, shared across CSCS Alps
-clusters, ETH systems, DKRZ Levante and three personal machines. Files are
+clusters, ETH systems, DKRZ Levante and four personal machines. Files are
 symlinked into `$HOME` by `install.sh`. See [README.md](README.md) for the
 user-facing docs.
 
