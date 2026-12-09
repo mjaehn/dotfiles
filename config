@@ -191,8 +191,9 @@ Host homeserver
   IdentitiesOnly yes
 
 Host tvpc
-  HostName tvpc.local
+  HostName tvpc.home
   User mjaehn
+  IdentityFile ~/.ssh/id_ed25519_tvpc
   IdentityFile ~/.ssh/id_ed25519_homeserver
   IdentitiesOnly yes
 
