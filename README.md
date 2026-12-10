@@ -25,8 +25,8 @@ to compile one into `~/local`.
 
 `install.sh` is safe to re-run; it only refreshes symlinks.
 
-`install_tools.sh` installs `fastfetch` into `~/.local/bin` on every host where
-it is not already on `PATH`.
+`install_tools.sh` installs `fastfetch` and the Markdown viewer `glow` into
+`~/.local/bin` on every host where they are not already on `PATH`.
 
 `install_tools.sh` installs JetBrainsMono Nerd Font into `~/.local/share/fonts`
 on the machines you sit at (the `local` hosts and any host `lib/hostinfo.sh` does

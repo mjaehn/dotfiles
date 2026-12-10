@@ -4,8 +4,8 @@
 # every step is guarded.
 #
 #   every host                -- delta, Neovim, the CLI tools LazyVim uses,
-#                                fastfetch, Node.js, markdownlint-cli2 and the
-#                                latest tmux, into $HOME/.local; a recent Git
+#                                glow, fastfetch, Node.js, markdownlint-cli2 and
+#                                the latest tmux, into $HOME/.local; a recent Git
 #                                where needed
 #   local (Debian/Ubuntu/WSL) -- everything, including the apt steps
 #   local (Fedora, tvpc)      -- everything, with dnf instead of apt
@@ -142,12 +142,13 @@ install_neovim() {
 
 # Command-line tools LazyVim relies on: rg and fd for search, lazygit for git,
 # fzf for its health check, and tree-sitter to build the syntax parsers.
+# glow renders Markdown in the terminal; it is a static binary, so it runs on every host.
 install_editor_tools() {
-    local tag musl fzf_arch lazygit_arch
+    local tag musl fzf_arch lazygit_arch glow_arch
     # Each project spells the architecture differently in its asset names.
     case "$(uname -m)" in
-        x86_64)  musl="x86_64-unknown-linux-musl";  fzf_arch="amd64"; lazygit_arch="x86_64" ;;
-        aarch64) musl="aarch64-unknown-linux-musl"; fzf_arch="arm64"; lazygit_arch="arm64" ;;
+        x86_64)  musl="x86_64-unknown-linux-musl";  fzf_arch="amd64"; lazygit_arch="x86_64"; glow_arch="x86_64" ;;
+        aarch64) musl="aarch64-unknown-linux-musl"; fzf_arch="arm64"; lazygit_arch="arm64";  glow_arch="arm64" ;;
         *)
             echo "  No prebuilt editor tools for architecture '$(uname -m)', skipping." >&2
             return
@@ -173,6 +174,11 @@ install_editor_tools() {
         echo "Installing lazygit..."
         tag="$(latest_tag jesseduffield/lazygit)"
         install_release_binary lazygit "https://github.com/jesseduffield/lazygit/releases/download/$tag/lazygit_${tag#v}_linux_$lazygit_arch.tar.gz"
+    fi
+    if ! have glow; then
+        echo "Installing glow..."
+        tag="$(latest_tag charmbracelet/glow)"
+        install_release_binary glow "https://github.com/charmbracelet/glow/releases/download/$tag/glow_${tag#v}_Linux_$glow_arch.tar.gz"
     fi
     # The upstream release binary requires glibc >= 2.39; conda-forge builds against an older baseline.
     # Running it, rather than only locating it, also replaces a binary that does not run on this host.
