@@ -81,12 +81,17 @@ repo and source `lib/` from there.
   script runs under `set -u`, every variable `lib/hostinfo.sh` dereferences
   must be guarded (`${SCRATCH:-}`).
 - **`install_neovim`, `install_editor_tools`, `install_tmux`,
-  `install_fastfetch` and `install_node` also run on every host.** `install_fastfetch` takes the
-  "polyfilled" release build, which supports older glibc versions.
-  `install_tmux` replaces any tmux older than the latest upstream release with conda-forge's build in `$HOME/.local/opt/tmux`, through the same
-  throwaway-micromamba helper (`conda_forge_install`) that `install_recent_git`
+  `install_fastfetch`, `install_node` and `install_markdownlint` also run on
+  every host.** `install_fastfetch` takes the "polyfilled" release build, which
+  supports older glibc versions. `install_tmux` replaces any tmux older than the
+  latest upstream release with conda-forge's build in `$HOME/.local/opt/tmux`,
+  through the same throwaway-micromamba helper (`conda_forge_install`) that `install_recent_git`
   uses. `install_node` uses it too, for `$HOME/.local/opt/node`, because Mason
   installs several language servers (jsonls among them) through npm.
+  `install_markdownlint` puts `markdownlint-cli2` into
+  `$HOME/.local/opt/markdownlint-cli2` with npm and links it into
+  `$HOME/.local/bin`, for the command line and AI agents; Neovim keeps using
+  Mason's copy.
   LazyVim needs Neovim >= 0.11.2 and the `tree-sitter` CLI, which no module or
   apt package provides, so the official Neovim build goes to
   `$HOME/.local/opt/nvim` (falling back to `neovim/neovim-releases` when the

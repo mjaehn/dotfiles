@@ -4,8 +4,9 @@
 # every step is guarded.
 #
 #   every host                -- delta, Neovim, the CLI tools LazyVim uses,
-#                                fastfetch, Node.js and the latest tmux, into
-#                                $HOME/.local; a recent Git where needed
+#                                fastfetch, Node.js, markdownlint-cli2 and the
+#                                latest tmux, into $HOME/.local; a recent Git
+#                                where needed
 #   local (Debian/Ubuntu/WSL) -- everything, including the apt steps
 #   local (Fedora, tvpc)      -- everything, with dnf instead of apt
 #   iac   (co2, atmos)        -- only the $HOME-local steps; these are centrally
@@ -308,6 +309,22 @@ install_node() {
     echo "  Node.js $("$HOME/.local/bin/node" --version), symlinked into \$HOME/.local/bin"
 }
 
+# markdownlint-cli2 for the command line and AI agents. Neovim uses its own copy
+# from Mason, which is not on PATH. Own prefix, so it works with any npm.
+install_markdownlint() {
+    local prefix="$HOME/.local/opt/markdownlint-cli2"
+    have markdownlint-cli2 && return
+    if ! have npm; then
+        echo "npm is missing, skipping markdownlint-cli2."
+        return 0
+    fi
+    echo "Installing markdownlint-cli2..."
+    npm install --global --prefix "$prefix" markdownlint-cli2
+    mkdir -p "$HOME/.local/bin"
+    ln -sf "$prefix/bin/markdownlint-cli2" "$HOME/.local/bin/markdownlint-cli2"
+    echo "  markdownlint-cli2 symlinked into \$HOME/.local/bin"
+}
+
 # The prompt, the tmux status bar and Neovim draw their icons with a Nerd Font v3.
 # The terminal renders them, even for remote sessions, so the font belongs on the
 # machine you sit at. Hosts missing from lib/hostinfo.sh have an empty cluster and
@@ -353,6 +370,7 @@ install_editor_tools
 install_tmux
 install_fastfetch
 install_node
+install_markdownlint
 install_nerd_font
 
 # Alps, Euler and Levante are provisioned with modules or uenv, never from here;

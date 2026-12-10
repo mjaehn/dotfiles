@@ -241,6 +241,10 @@ lists anything missing. The icons need the same Nerd Font as the prompt and the
 tmux status bar. Some language servers that
 Mason installs (jsonls among them) need Node.js, which the clusters do not
 provide; `install_tools.sh` puts conda-forge's build into `~/.local/opt/node`.
+It also installs `markdownlint-cli2` into `~/.local/opt/markdownlint-cli2` and
+links it into `~/.local/bin`, so the linter Neovim uses through Mason is also
+available on the command line. It reads `.markdownlint.yaml` of the current
+repository.
 
 Plugins, parsers and Mason servers live in `~/.local/share/nvim` (about 16k
 files and 250 MB with the defaults), Neovim itself in `~/.local/opt/nvim`
