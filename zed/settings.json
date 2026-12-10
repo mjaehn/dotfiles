@@ -1,6 +1,19 @@
 // Zed settings, linked to ~/.config/zed by install.sh.
 // Defaults: run "zed: open default settings" from the command palette.
 {
+  "ssh_connections": [
+    {
+      "host": "santis",
+      "args": [],
+      "projects": [
+        {
+          "paths": [
+            "/users/mjaehn/git/dotfiles"
+          ]
+        }
+      ]
+    }
+  ],
   "edit_predictions": {
     "provider": "open_ai_compatible_api",
     "open_ai_compatible_api": {
