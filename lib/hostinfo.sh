@@ -41,6 +41,7 @@ case "$_dotfiles_hn" in
     desktop*)    DOTFILES_HOST='home-pc';    DOTFILES_CLUSTER='local' ;;
     surfacepro*) DOTFILES_HOST='surface';    DOTFILES_CLUSTER='local' ;;
     tvpc)        DOTFILES_HOST='tvpc';       DOTFILES_CLUSTER='local' ;;
+    micha-fedora-pc) DOTFILES_HOST='fedora-pc'; DOTFILES_CLUSTER='local' ;;
     *)
         # Inside a uenv the hostname is generic, but CLUSTER_NAME still names
         # the Alps system.

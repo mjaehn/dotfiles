@@ -61,6 +61,7 @@ and `DOTFILES_CLUSTER` (the site). Everything else keys off those two variables.
 | `home-pc` | `local` | `desktop*` | personal desktop |
 | `surface` | `local` | `surfacepro*` | personal laptop, WSL2 on aarch64 |
 | `tvpc` | `local` | `tvpc` | living-room PC, Fedora KDE (dnf instead of apt) |
+| `fedora-pc` | `local` | `micha-fedora-pc` | personal desktop, Fedora KDE (dnf instead of apt) |
 
 Hostnames are lowercased before matching, so `SurfacePro11` and
 `DESKTOP-ABC` both match. On Alps, `$CLUSTER_NAME` is used as a fallback because
